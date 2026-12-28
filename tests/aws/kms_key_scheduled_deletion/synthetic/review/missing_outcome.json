@@ -1,0 +1,31 @@
+{
+  "eventVersion": "1.09",
+  "userIdentity": {
+    "type": "AssumedRole",
+    "accountId": "000000000000",
+    "arn": "arn:aws:sts::000000000000:assumed-role/DetectionStudy/example-session",
+    "sessionContext": {
+      "sessionIssuer": {
+        "type": "Role",
+        "accountId": "000000000000",
+        "arn": "arn:aws:iam::000000000000:role/DetectionStudy",
+        "userName": "DetectionStudy"
+      }
+    }
+  },
+  "eventTime": "2025-04-01T12:00:00Z",
+  "eventSource": "kms.amazonaws.com",
+  "eventName": "ScheduleKeyDeletion",
+  "awsRegion": "us-west-2",
+  "sourceIPAddress": "192.0.2.123",
+  "userAgent": "synthetic-study/1.0",
+  "requestParameters": {
+    "keyId": "00000000-0000-4000-8000-000000000025",
+    "pendingWindowInDays": 7
+  },
+  "eventID": "f0000000-0000-4000-8000-000000000025",
+  "readOnly": false,
+  "eventType": "AwsApiCall",
+  "eventCategory": "Management",
+  "recipientAccountId": "000000000000"
+}

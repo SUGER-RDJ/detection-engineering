@@ -1,0 +1,34 @@
+{
+    "eventVersion": "1.08",
+    "userIdentity": {
+        "accountId": "111122223333",
+        "invokedBy": "AWS Internal"
+    },
+    "eventTime": "2021-10-26T23:41:27Z",
+    "eventSource": "kms.amazonaws.com",
+    "eventName": "DeleteKey",
+    "awsRegion": "us-east-1",
+    "sourceIPAddress": "AWS Internal",
+    "userAgent": "AWS Internal",
+    "requestParameters": null,
+    "responseElements": null,
+    "additionalEventData": {
+        "customKeyStoreId": "cks-1234567890abcdef0",
+        "clusterId": "cluster-1a23b4cdefg",
+        "backingKeys": "[{\"keyHandle\":\"01\",\"backingKeyId\":\"backing-key-id\"}]",
+        "backingKeysDeletionStatus": "[{\"keyHandle\":\"01\",\"backingKeyId\":\"backing-key-id\",\"deletionStatus\":\"SUCCESS\"}]"
+    },
+    "eventID": "1234585c-4b0c-4340-ab11-662414b79239",
+    "readOnly": false,
+    "resources": [
+        {
+            "accountId": "111122223333",
+            "type": "AWS::KMS::Key",
+            "ARN": "arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab"
+        }
+    ],
+    "eventType": "AwsServiceEvent",
+    "recipientAccountId": "111122223333",
+    "managementEvent": true,
+    "eventCategory": "Management"
+}

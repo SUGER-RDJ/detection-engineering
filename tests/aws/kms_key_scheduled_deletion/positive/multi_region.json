@@ -1,0 +1,40 @@
+{
+    "eventVersion": "1.08",
+    "userIdentity": {
+            "type": "IAMUser",
+            "principalId": "EX_PRINCIPAL_ID",
+            "arn": "arn:aws:iam::111122223333:user/Alice",
+            "accountId": "111122223333",
+            "accessKeyId": "EXAMPLE_KEY_ID",
+            "userName": "Alice"
+    },
+    "eventTime": "2021-10-28T17:59:05Z",
+    "eventSource": "kms.amazonaws.com",
+    "eventName": "ScheduleKeyDeletion",
+    "awsRegion": "us-west-2",
+    "sourceIPAddress": "192.0.2.0",
+    "userAgent": "AWS Internal",
+    "requestParameters": {
+        "pendingWindowInDays": 30,
+        "keyId": "mrk-1234abcd12ab34cd56ef1234567890ab"
+    },
+    "responseElements": {
+        "keyId": "arn:aws:kms:us-west-2:111122223333:key/mrk-1234abcd12ab34cd56ef1234567890ab",
+        "keyState": "PendingReplicaDeletion",
+        "pendingWindowInDays": 30
+    },
+    "requestID": "12341411-d846-42a6-a476-b1cbe3011f89",
+    "eventID": "abcda5f-396d-494c-9380-0c47860df5f1",
+    "readOnly": false,
+    "resources": [
+        {
+            "accountId": "111122223333",
+            "type": "AWS::KMS::Key",
+            "ARN": "arn:aws:kms:us-west-2:111122223333:key/mrk-1234abcd12ab34cd56ef1234567890ab"
+        }
+    ],
+    "eventType": "AwsApiCall",
+    "managementEvent": true,
+    "recipientAccountId": "111122223333",
+    "eventCategory": "Management"
+}

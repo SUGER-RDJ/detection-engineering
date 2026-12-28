@@ -1,0 +1,229 @@
+# Local expectations for one event per file. Paths are relative to this file.
+# Block numbers start at 1 in each Markdown source. SHA-256 covers the local JSON bytes.
+target: ScheduleKeyDeletion
+event_source: kms.amazonaws.com
+# Cases with a source path and block use awsdocs. Skip null counts in scored tests.
+origins:
+  awsdocs:
+    repository: https://github.com/awsdocs/aws-kms-developer-guide
+    commit: 3447fd9221fcc8ee5589b4c1a513883756729eac
+  ashiato:
+    source: https://github.com/donkomura/ashiato/blob/dc34af352d96293c403962b26452cc85757712f0/rules/kms_key_deletion/fixtures/negative/denied_schedule_key_deletion.json
+    selector: 'Records[0]'
+    license: MIT
+  synthetic:
+    source: RESEARCH.md
+    live_capture: false
+reviewed_utc: '2026-12-28'
+cases:
+  - id: TC01
+    path: positive/single_region.json
+    event_name: ScheduleKeyDeletion
+    key_state: PendingDeletion
+    match_count: 1
+    origin: awsdocs
+    source: doc_source/ct-schedule-key-deletion.md
+    block: 1
+    sha256: '65b6fcb09768921be8da71248ff3cbf9436d6db9b98784bd683c38c7ad4ff8e4'
+  - id: TC02
+    path: positive/multi_region.json
+    event_name: ScheduleKeyDeletion
+    key_state: PendingReplicaDeletion
+    match_count: 1
+    origin: awsdocs
+    source: doc_source/ct-schedule-key-deletion.md
+    block: 2
+    sha256: 'ae3fa8cfd6546a033b74020dd72e393e12c416423fa3e11bebc104816437e46a'
+  - id: TC03
+    path: positive/cloudhsm.json
+    event_name: ScheduleKeyDeletion
+    key_state: PendingDeletion
+    match_count: 1
+    origin: awsdocs
+    source: doc_source/ct-schedule-key-deletion.md
+    block: 3
+    sha256: '9167b745935b7cf04595941a15961b0b268abcafc05f3956131364ec904b3ca3'
+  - id: TC04
+    path: negative/cancel_key_deletion.json
+    event_name: CancelKeyDeletion
+    match_count: 0
+    origin: awsdocs
+    source: doc_source/ct-cancel-key-deletion.md
+    block: 1
+    sha256: '07e298386f59e3037528d557909655e3fd5d81860ddb6d20c9049109179eef79'
+  - id: TC05
+    path: negative/delete_key.json
+    event_name: DeleteKey
+    match_count: 0
+    origin: awsdocs
+    source: doc_source/ct-delete-key.md
+    block: 1
+    sha256: 'b767d52df4dddaad481740688ea5a1b72d2e795b162cfe39446311d50aced082'
+  - id: TC06
+    path: negative/delete_key_cloudhsm.json
+    event_name: DeleteKey
+    match_count: 0
+    origin: awsdocs
+    source: doc_source/ct-delete-key.md
+    block: 2
+    sha256: 'a61565e418f1785b35e986716a4f294a749dbfba639ecdcaed0090da4321ae86'
+  - id: TC07
+    path: negative/describe_key.json
+    event_name: DescribeKey
+    match_count: 0
+    origin: awsdocs
+    source: doc_source/ct-describekey.md
+    block: 1
+    sha256: 'd05f39eb1197ef45205b545d386dc9701a9d6f5f065525f5262e93343f2309f5'
+  - id: TC08
+    path: negative/disable_key.json
+    event_name: DisableKey
+    match_count: 0
+    origin: awsdocs
+    source: doc_source/ct-disablekey.md
+    block: 1
+    sha256: '9cce429e943e4b1cd8e90e44c7949e51760b1949265962c0d70778248c1c0f74'
+  - id: TC09
+    path: negative/enable_key.json
+    event_name: EnableKey
+    match_count: 0
+    origin: awsdocs
+    source: doc_source/ct-enablekey.md
+    block: 1
+    sha256: '167ac7546f298b6f000024ac703c1bea1f2a39aadc8258b229c922028cb358c9'
+  - id: TC10
+    path: negative/delete_alias.json
+    event_name: DeleteAlias
+    match_count: 0
+    origin: awsdocs
+    source: doc_source/ct-deletealias.md
+    block: 1
+    sha256: 'ac1c4e20aebcb6d91918c4512375495dcf42aab1e79f52a2539e063b8f09d4d8'
+  - id: TC11
+    path: negative/disable_key_rotation.json
+    event_name: DisableKeyRotation
+    match_count: 0
+    origin: awsdocs
+    source: doc_source/ct-disable-key-rotation.md
+    block: 1
+    sha256: '5f0049929d89388234970ea9912409dc7175e75f8fef4720199cceae3f3b705b'
+  - id: TC12
+    path: negative/delete_custom_key_store.json
+    event_name: DeleteCustomKeyStore
+    match_count: 0
+    origin: awsdocs
+    source: doc_source/ct-delete-keystore.md
+    block: 1
+    sha256: '3831774becfe26c19bccbed9d49fd62eebb6431d6e2877015c235fe0c979211c'
+  - id: TC13
+    path: negative/rotate_key.json
+    event_name: RotateKey
+    match_count: 0
+    origin: awsdocs
+    source: doc_source/ct-rotatekey.md
+    block: 1
+    sha256: '930112a4adf69db025cd172c7d8e021c3a428d477e22557821d47d3ae0d580a3'
+  - id: TC14
+    path: negative/delete_expired_key_material.json
+    event_name: DeleteExpiredKeyMaterial
+    match_count: 0
+    origin: awsdocs
+    source: doc_source/ct-deleteexpiredkeymaterial.md
+    block: 1
+    sha256: '58843d6218ce21f88fc84d416e876eeabdb580cc5052309995332e4134431920'
+  - id: TC15
+    path: negative/primary_to_replica.json
+    event_name: UpdatePrimaryRegion
+    match_count: 0
+    origin: awsdocs
+    source: doc_source/ct-update-primary-region.md
+    block: 1
+    sha256: '9c71f216c6c8c65a54ca31e9e7b3c17dcb6c5a199d819be47241fe7aae7f38bb'
+  - id: TC16
+    path: negative/replica_to_primary.json
+    event_name: UpdatePrimaryRegion
+    match_count: 0
+    origin: awsdocs
+    source: doc_source/ct-update-primary-region.md
+    block: 2
+    sha256: 'b29f7e8ae527ab1404b63427b48be2c919f0bd62841c1724f3084b6c04036c8b'
+  - id: TC17
+    path: third_party/ashiato/denied.json
+    origin: ashiato
+    event_name: ScheduleKeyDeletion
+    identity_type: IAMUser
+    error_code: AccessDenied
+    match_count: 0
+    sha256: 'f766feade53359da7098707205d6eea367bf540b05f81520732180f6598b900d'
+  - id: TC18
+    path: synthetic/negative/role_denied.json
+    origin: synthetic
+    event_name: ScheduleKeyDeletion
+    identity_type: AssumedRole
+    error_code: AccessDenied
+    match_count: 0
+    sha256: '5308af900ff4e5dee0ad415b95299ceb151dcab015e9b6bb7cbb0735329c131d'
+  - id: TC19
+    path: synthetic/negative/invalid_state.json
+    origin: synthetic
+    event_name: ScheduleKeyDeletion
+    identity_type: IAMUser
+    error_code: KMSInvalidStateException
+    match_count: 0
+    sha256: '8a6b0e6fc8f01889babe9ee1e09994ce0d06b5c217947f4581b40ab42e36b11c'
+  - id: TC20
+    path: synthetic/negative/not_found.json
+    origin: synthetic
+    event_name: ScheduleKeyDeletion
+    identity_type: AssumedRole
+    error_code: NotFoundException
+    match_count: 0
+    sha256: '9c7788bb039091b4e4bfb2f4203eb240dfde8a1f184704d178574e4bc290e6e9'
+  - id: TC21
+    path: synthetic/positive/role_minimum.json
+    origin: synthetic
+    event_name: ScheduleKeyDeletion
+    identity_type: AssumedRole
+    key_state: PendingDeletion
+    match_count: 1
+    sha256: 'e3c16325dfd6b8c42962cb0d861fbda8b8b9fbadcd67dd19c5fb1fa39ffd11f7'
+  - id: TC22
+    path: synthetic/positive/default_wait.json
+    origin: synthetic
+    event_name: ScheduleKeyDeletion
+    identity_type: IAMUser
+    key_state: PendingDeletion
+    match_count: 1
+    sha256: '3e26080b9b76148533f02fdd82641798790673b51d6d43b6d8be5359b8fbddd7'
+  - id: TC23
+    path: synthetic/positive/root_maximum.json
+    origin: synthetic
+    event_name: ScheduleKeyDeletion
+    identity_type: Root
+    key_state: PendingDeletion
+    match_count: 1
+    sha256: '0de8d06e231a98811c7e973a1b95eda4cd994f1f4cf71e6f93bf53453e60d040'
+  - id: TC24
+    path: synthetic/positive/role_multi_region.json
+    origin: synthetic
+    event_name: ScheduleKeyDeletion
+    identity_type: AssumedRole
+    key_state: PendingReplicaDeletion
+    match_count: 1
+    sha256: '246f19c332c261f3ad911d562d09b780b4bb9bd410b237bd68eff7054e603c60'
+  - id: TC25
+    path: synthetic/review/missing_outcome.json
+    origin: synthetic
+    event_name: ScheduleKeyDeletion
+    identity_type: AssumedRole
+    match_count: null
+    disposition: review
+    sha256: '3cd54561d0634ff205245a493121238bf199d2974a24daf536908ee0b7057c0f'
+  - id: TC26
+    path: synthetic/review/date_without_state.json
+    origin: synthetic
+    event_name: ScheduleKeyDeletion
+    identity_type: AssumedRole
+    match_count: null
+    disposition: review
+    sha256: 'aecb2c9e218d4a2f55e6b5cbbd7ae3e0d830df4af8ab60db2bc7a1c3f36f8744'

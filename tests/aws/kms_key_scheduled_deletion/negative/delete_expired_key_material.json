@@ -1,0 +1,29 @@
+{
+    "eventVersion": "1.05",
+    "userIdentity": {
+        "accountId": "111122223333",
+        "invokedBy": "AWS Internal"
+    },
+    "eventTime": "2021-01-01T16:00:00Z",
+    "eventSource": "kms.amazonaws.com",
+    "eventName": "DeleteExpiredKeyMaterial",
+    "awsRegion": "us-east-1",
+    "sourceIPAddress": "AWS Internal",
+    "userAgent": "AWS Internal",
+    "requestParameters": null,
+    "responseElements": null,
+    "eventID": "cfa932fd-0d3a-4a76-a8b8-616863a2b547",
+    "readOnly": false,
+    "resources": [
+        {
+            "accountId": "111122223333",
+            "type": "AWS::KMS::Key",
+            "ARN": "arn:aws:kms:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab"
+        }
+    ],
+    "eventType": "AwsServiceEvent",
+    "recipientAccountId": "111122223333",
+    "serviceEventDetails": {
+        "keyId": "1234abcd-12ab-34cd-56ef-1234567890ab"
+    }
+}

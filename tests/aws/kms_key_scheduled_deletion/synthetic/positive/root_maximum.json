@@ -1,0 +1,29 @@
+{
+  "eventVersion": "1.09",
+  "userIdentity": {
+    "type": "Root",
+    "accountId": "000000000000",
+    "arn": "arn:aws:iam::000000000000:root"
+  },
+  "eventTime": "2025-04-01T12:00:00Z",
+  "eventSource": "kms.amazonaws.com",
+  "eventName": "ScheduleKeyDeletion",
+  "awsRegion": "us-west-2",
+  "sourceIPAddress": "192.0.2.123",
+  "userAgent": "synthetic-study/1.0",
+  "requestParameters": {
+    "keyId": "00000000-0000-4000-8000-000000000023",
+    "pendingWindowInDays": 30
+  },
+  "eventID": "f0000000-0000-4000-8000-000000000023",
+  "readOnly": false,
+  "eventType": "AwsApiCall",
+  "eventCategory": "Management",
+  "recipientAccountId": "000000000000",
+  "responseElements": {
+    "keyId": "arn:aws:kms:us-west-2:000000000000:key/00000000-0000-4000-8000-000000000023",
+    "keyState": "PendingDeletion",
+    "pendingWindowInDays": 30,
+    "deletionDate": "May 1, 2025, 12:00:00 PM"
+  }
+}

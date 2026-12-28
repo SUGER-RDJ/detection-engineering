@@ -1,0 +1,26 @@
+{
+  "eventVersion": "1.09",
+  "userIdentity": {
+    "type": "IAMUser",
+    "accountId": "000000000000",
+    "arn": "arn:aws:iam::000000000000:user/example-analyst",
+    "userName": "example-analyst"
+  },
+  "eventTime": "2025-04-01T12:00:00Z",
+  "eventSource": "kms.amazonaws.com",
+  "eventName": "ScheduleKeyDeletion",
+  "awsRegion": "us-west-2",
+  "sourceIPAddress": "192.0.2.123",
+  "userAgent": "synthetic-study/1.0",
+  "requestParameters": {
+    "keyId": "00000000-0000-4000-8000-000000000019",
+    "pendingWindowInDays": 30
+  },
+  "eventID": "f0000000-0000-4000-8000-000000000019",
+  "readOnly": false,
+  "eventType": "AwsApiCall",
+  "eventCategory": "Management",
+  "recipientAccountId": "000000000000",
+  "errorCode": "KMSInvalidStateException",
+  "responseElements": null
+}
