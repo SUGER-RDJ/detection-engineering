@@ -8,14 +8,15 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import yaml
-from sigma.backends.golangexpr import GolangExprBackend
-from sigma.collection import SigmaCollection
 
 HERE = Path(__file__).resolve().parent
 RULE = HERE.parents[2] / "rules/cloud/aws/cloudtrail/aws_cloudtrail_kms_key_scheduled_for_deletion.yml"
 
 
 def expressions():
+    from sigma.backends.golangexpr import GolangExprBackend
+    from sigma.collection import SigmaCollection
+
     # C always uses the actual file. Remove entire selections for the controls.
     source = RULE.read_text()
     for name, selections in {
@@ -64,7 +65,7 @@ def error_field(event, key):
     return event[key] if key == "errorCode" else "<present>"
 
 
-def run():
+def load_cases():
     cases = yaml.safe_load((HERE / "test_cases.yml").read_text())["cases"]
     events, rows = {}, []
     for case in cases:
@@ -87,6 +88,11 @@ def run():
         row.update(api=event["eventName"], state=response.get("keyState", "-"),
                    code=error_field(event, "errorCode"), message=error_field(event, "errorMessage"))
 
+    return events, rows
+
+
+def run():
+    events, rows = load_cases()
     with TemporaryDirectory() as tmp:
         path = Path(tmp) / "events.ndjson"
         path.write_text("\n".join(json.dumps(events[r["id"]]) for r in rows))

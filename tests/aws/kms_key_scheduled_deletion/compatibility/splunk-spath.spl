@@ -1,0 +1,7 @@
+| spath input=_raw path=eventSource output=eventSource
+| spath input=_raw path=eventName output=eventName
+| spath input=_raw path=responseElements.keyState output=responseElements.keyState
+| spath input=_raw path=responseElements.errorCode output=responseElements.errorCode
+| spath input=_raw path=responseElements.errorMessage output=responseElements.errorMessage
+| spath input=_raw path=errorCode output=errorCode
+| spath input=_raw path=errorMessage output=errorMessage

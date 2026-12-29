@@ -1,0 +1,1 @@
+eventSource="kms.amazonaws.com" eventName="ScheduleKeyDeletion" (responseElements.keyState IN ("PendingDeletion", "PendingReplicaDeletion")) NOT errorCode=* NOT errorMessage=*

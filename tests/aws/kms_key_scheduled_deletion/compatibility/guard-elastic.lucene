@@ -1,0 +1,1 @@
+(eventName:ScheduleKeyDeletion AND eventSource:kms.amazonaws.com) AND (responseElements.keyState:(PendingDeletion OR PendingReplicaDeletion)) AND ((NOT _exists_:errorCode) AND (NOT _exists_:errorMessage) AND (NOT _exists_:responseElements.errorCode) AND (NOT _exists_:responseElements.errorMessage))

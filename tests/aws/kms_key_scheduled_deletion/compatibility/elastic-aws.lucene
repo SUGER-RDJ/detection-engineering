@@ -1,0 +1,1 @@
+(event.provider:kms.amazonaws.com AND event.action:ScheduleKeyDeletion) AND (aws.cloudtrail.flattened.response_elements.keyState:(PendingDeletion OR PendingReplicaDeletion)) AND ((NOT _exists_:aws.cloudtrail.error_code) AND (NOT _exists_:aws.cloudtrail.error_message))

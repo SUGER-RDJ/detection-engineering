@@ -1,0 +1,22 @@
+{
+  "query": {
+    "bool": {
+      "filter": [
+        {"term": {"eventSource": "kms.amazonaws.com"}},
+        {"term": {"eventName": "ScheduleKeyDeletion"}},
+        {
+          "nested": {
+            "path": "responseElements",
+            "query": {
+              "terms": {"responseElements.keyState": ["PendingDeletion", "PendingReplicaDeletion"]}
+            }
+          }
+        }
+      ],
+      "must_not": [
+        {"exists": {"field": "errorCode"}},
+        {"exists": {"field": "errorMessage"}}
+      ]
+    }
+  }
+}

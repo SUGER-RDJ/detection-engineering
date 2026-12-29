@@ -1,0 +1,14 @@
+nested/esql: Found 1 problem
+line 1:175: Unknown column [responseElements.keyState]
+all/esql: Found 1 problem
+line 1:178: Unknown column [aws.cloudtrail.flattened.response_elements.keyState]
+flattened/esql: Found 1 problem
+line 1:184: Unknown column [aws.cloudtrail.flattened.response_elements.keyState]
+keyword/esql: Found 1 problem
+line 1:182: Unknown column [aws.cloudtrail.flattened.response_elements.keyState]
+minimal/esql: Found 1 problem
+line 1:182: Unknown column [aws.cloudtrail.flattened.response_elements.keyState]
+none/esql: Found 1 problem
+line 1:179: Unknown column [aws.cloudtrail.flattened.response_elements.keyState]
+replay/esql: Found 1 problem
+line 1:181: Unknown column [aws.cloudtrail.flattened.response_elements.keyState]

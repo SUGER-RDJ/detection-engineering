@@ -1,0 +1,17 @@
+name: AWS CloudTrail fields retained by Elastic AWS
+priority: 20
+transformations:
+  - id: aws_cloudtrail_kms_deletion
+    type: field_name_mapping
+    mapping:
+      eventSource: event.provider
+      eventName: event.action
+      responseElements.keyState: aws.cloudtrail.flattened.response_elements.keyState
+      errorCode: aws.cloudtrail.error_code
+      errorMessage: aws.cloudtrail.error_message
+      responseElements.errorCode: aws.cloudtrail.flattened.response_elements.errorCode
+      responseElements.errorMessage: aws.cloudtrail.flattened.response_elements.errorMessage
+    rule_conditions:
+      - type: logsource
+        product: aws
+        service: cloudtrail

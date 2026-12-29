@@ -1,0 +1,1 @@
+from * metadata _id, _index, _version | where to_lower(`event.provider`)=="kms.amazonaws.com" and to_lower(`event.action`)=="schedulekeydeletion" and (to_lower(`aws.cloudtrail.flattened.response_elements.keyState`) in ("pendingdeletion", "pendingreplicadeletion")) and `aws.cloudtrail.error_code` is null and `aws.cloudtrail.error_message` is null

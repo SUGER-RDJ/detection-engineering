@@ -6,6 +6,12 @@
 
 **学习目标**：判断密钥删除计划是否生效。先读 [TC01](positive/single_region.json) 和 [TC02](positive/multi_region.json)，比较返回状态及删除日期。再读 [TC04](negative/cancel_key_deletion.json) 和 [TC05](negative/delete_key.json)，区分提交计划、取消与最终删除。每份日志独立解读，不要把示例拼成一次事故。
 
+## Elastic and Splunk
+
+[兼容性报告与复现步骤 / Backend study](compatibility/README.md) · [Elastic results](compatibility/elastic.csv) · [Splunk results](compatibility/splunk.csv) · [Replay](compatibility.py)
+
+The study runs the same V1 rule on both engines. It separates direct conversions from field extraction, nested error checks and a platform-specific review queue. The 57 inputs include the original 26 records, 27 controlled mutations and four external fixtures. Only 55 have expected outcomes.
+
 ## Coverage
 
 26 single-event files: 16 AWS documentation examples, one community test fixture and nine local simulations. The [manifest](test_cases.yml) records origins, SHA-256 and expected counts. Score 7 matches and 17 non-matches individually. Exclude the two unresolved cases from scoring. [Experiment report](EXPERIMENT.md) · [Replay results](results.csv) · [Candidate rule](../../../rules/cloud/aws/cloudtrail/aws_cloudtrail_kms_key_scheduled_for_deletion.yml)

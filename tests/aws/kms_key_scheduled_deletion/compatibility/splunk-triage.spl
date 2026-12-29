@@ -1,0 +1,22 @@
+| eval provider=lower(json_extract(_raw,"eventSource")), operation=lower(json_extract(_raw,"eventName"))
+| where provider="kms.amazonaws.com" AND operation="schedulekeydeletion"
+| eval resp_state=lower(json_extract(_raw,"responseElements.keyState")),
+       resp_date=json_extract(_raw,"responseElements.deletionDate"),
+       resp_key=json_extract(_raw,"responseElements.keyId"),
+       req_key=json_extract(_raw,"requestParameters.keyId"),
+       code=lower(coalesce(json_extract(_raw,"errorCode"),""))
+| where coalesce(json_extract(_raw,"errorMessage"),"")=""
+    AND coalesce(json_extract(_raw,"responseElements.errorCode"),"")=""
+    AND coalesce(json_extract(_raw,"responseElements.errorMessage"),"")=""
+| eval pending=if(in(resp_state,"pendingdeletion","pendingreplicadeletion"),1,0),
+       same_key=if(req_key!="" AND like(resp_key,"arn:%") AND
+           (req_key=resp_key OR req_key=mvindex(split(resp_key,"/"),-1)),1,0)
+| eval decision=case(
+    pending=1 AND code="" AND isnotnull(req_key) AND isnotnull(resp_key) AND same_key=0, "gap",
+    pending=1 AND code="", "alert",
+    pending=1 AND in(code,"success","null","-"), "review",
+    isnull(resp_state) AND code="" AND same_key=1 AND isnotnull(resp_date)
+        AND NOT in(lower(trim(resp_date)),"","-","null","none"), "review",
+    isnull(resp_state) AND code="", "gap",
+    true(), "skip")
+| where decision!="skip"

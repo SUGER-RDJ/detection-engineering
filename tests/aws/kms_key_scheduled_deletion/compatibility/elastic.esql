@@ -1,0 +1,1 @@
+from * metadata _id, _index, _version | where to_lower(`eventSource`)=="kms.amazonaws.com" and to_lower(`eventName`)=="schedulekeydeletion" and (to_lower(`responseElements.keyState`) in ("pendingdeletion", "pendingreplicadeletion")) and `errorCode` is null and `errorMessage` is null

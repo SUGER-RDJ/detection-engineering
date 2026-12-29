@@ -1,0 +1,7 @@
+| eval eventSource=json_extract(_raw, "eventSource"),
+       eventName=json_extract(_raw, "eventName"),
+       "responseElements.keyState"=json_extract(_raw, "responseElements.keyState"),
+       "responseElements.errorCode"=json_extract(_raw, "responseElements.errorCode"),
+       "responseElements.errorMessage"=json_extract(_raw, "responseElements.errorMessage"),
+       errorCode=json_extract(_raw, "errorCode"),
+       errorMessage=json_extract(_raw, "errorMessage")

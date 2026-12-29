@@ -1,0 +1,7 @@
+FROM logs-aws.cloudtrail-*
+| WHERE TO_LOWER(event.provider) == "kms.amazonaws.com"
+    AND TO_LOWER(event.action) == "schedulekeydeletion"
+    AND aws.cloudtrail.error_code IS NULL
+    AND aws.cloudtrail.error_message IS NULL
+    AND TO_LOWER(FIELD_EXTRACT(aws.cloudtrail.flattened.response_elements, "keyState"))
+        IN ("pendingdeletion", "pendingreplicadeletion")
