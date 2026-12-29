@@ -21,6 +21,8 @@ I tested the proposed rule with the repository's logsource and rule checks and S
 
 There is a known coverage trade-off. The [2020 AWS example](https://github.com/awsdocs/aws-kms-developer-guide/blob/7881062c808baa454ae02995d99ea5d4532ce1de/doc_source/ct-schedule-key-deletion.md) returns a key ARN and deletion date without a key state. I replayed it separately. The request-only baseline matched and this rule did not. A date alone cannot establish a reliable outcome after inconsistent field extraction. The [backend experiments](https://github.com/SUGER-RDJ/detection-engineering/blob/36ba3d3720b1a16b18f4f618df932976dc800299/tests/aws/kms_key_scheduled_deletion/compatibility/README.md) cover this limitation and a separate review queue. Only the generic rule is proposed here.
 
+I also replayed the KMS scheduling event in the [Stackd public fixture](https://github.com/radkawar/stackd/blob/4b9517a24904c144afe7029d3f82842d043b5694/testdata/aws/cloudtrail/service_management_events.json). It matched. The publisher attributes this historical event to an owned resource without a retained source request ID. The [PathTrace denial](https://github.com/kernelops/PathTrace/blob/96c221e80a60f29333f770d4209eb236818af80e/data/fixtures/detections/PT-D15.negative.json) did not match after extracting the CloudTrail detail. This is a community test case. Two additional mismatches were caught only by a separate Elastic review policy on synthetic inputs. Neither that policy nor those fixtures are part of this rule.
+
 ### Changelog
 
 <!--

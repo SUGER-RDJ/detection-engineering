@@ -6,6 +6,8 @@ The first study compares three ways to identify successful AWS KMS key deletion 
 
 The [Elastic and Splunk study](tests/aws/kms_key_scheduled_deletion/compatibility/README.md) replays 57 inputs across 13 configurations. It includes the converted queries, per-event results and a separate review path for incomplete responses. The original 24 scored examples passed on both engines with compatible field mappings. The stress tests show how missing fields, JSON nulls and conflicting evidence can change a decision.
 
+The [public evidence replay](tests/aws/kms_key_scheduled_deletion/evidence/README.md) adds 33 public examples and 10 synthetic controls. A revised Elastic query sent two simulated mismatches to review while preserving all 22 true alerts from the earlier query. No verified live failure for this API was found. The generic rule remains unchanged.
+
 ## Study notes
 
 AWS KMS key deletion and CloudTrail logs · [English](docs/aws-kms/en.md) · [简体中文](docs/aws-kms/zh-CN.md)

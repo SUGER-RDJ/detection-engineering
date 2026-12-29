@@ -9,10 +9,6 @@ import uuid
 from pathlib import Path
 
 import yaml
-from sigma.backends.elasticsearch import ESQLBackend, LuceneBackend
-from sigma.backends.splunk import SplunkBackend
-from sigma.collection import SigmaCollection
-from sigma.processing.pipeline import ProcessingPipeline
 
 from compare import HERE, RULE, load_cases
 
@@ -78,6 +74,11 @@ def extra_cases(folder):
 
 
 def convert():
+    from sigma.backends.elasticsearch import ESQLBackend, LuceneBackend
+    from sigma.backends.splunk import SplunkBackend
+    from sigma.collection import SigmaCollection
+    from sigma.processing.pipeline import ProcessingPipeline
+
     for name, backend in [("splunk.spl", SplunkBackend), ("elastic.lucene", LuceneBackend),
                           ("elastic.esql", ESQLBackend), ("elastic-aws.lucene", LuceneBackend),
                           ("elastic-aws.esql", ESQLBackend)]:
@@ -121,7 +122,7 @@ def results(mode, hits, decisions=None):
                    triage=decisions.get(cid, "skip") if decisions is not None else "n/a")
 
 
-def elastic(container, folder):
+def elastic(container, folder, *, comparison=None):
     def api(method, route, body):
         data = body if isinstance(body, str) else json.dumps(body)
         reply = json.loads(docker(["exec", "-i", container, "curl", "-sS", "-X", method,
@@ -141,7 +142,8 @@ def elastic(container, folder):
     mapping = yaml.safe_load((OUT / "elastic-aws.yml").read_text())["transformations"][0]["mapping"]
     records, errors = [], []
 
-    for mode in ["raw", "null_value", "nested", "all", "flattened", "keyword", "minimal", "none", "replay"]:
+    modes = ["raw", "null_value", "nested", "all", "flattened", "keyword", "minimal", "none", "replay"]
+    for mode in (["flattened"] if comparison else modes):
         aws = mode not in ("raw", "null_value", "nested")
         index = prefix + "-" + mode
         fields = mapping if aws else {k: k for k in mapping}
@@ -151,6 +153,9 @@ def elastic(container, folder):
                 continue
             properties[field] = {"type": "keyword"}
         if aws:
+            if comparison:
+                properties["cloud.region"] = {"type": "keyword"}
+                properties["aws.cloudtrail.recipient_account_id"] = {"type": "keyword"}
             properties["aws.cloudtrail.flattened.response_elements"] = {"type": "flattened"}
             properties["aws.cloudtrail.flattened.request_parameters"] = {"type": "flattened"}
             properties["aws.cloudtrail.response_elements"] = {"type": "keyword", "ignore_above": 8191}
@@ -205,6 +210,14 @@ def elastic(container, folder):
         name = "elastic-aws" if aws else "elastic"
         lucene = (OUT / (name + ".lucene")).read_text().strip()
         hits["lucene"] = search({"query_string": {"query": lucene}})
+        if comparison:
+            if hits["pipeline_error"]:
+                raise ValueError("CloudTrail ingestion failed")
+            for label, file in [("before", OUT / "elastic-triage.esql"), ("after", comparison)]:
+                query = file.read_text().replace("logs-aws.cloudtrail-*", index)
+                data = api("POST", "_query", {"query": query + " | keep case_id, decision | limit 1000"})
+                records.extend(results(label, hits, dict(data["values"])))
+            return records
         guard = (OUT / ("guard-" + name + ".lucene")).read_text().strip()
         hits["guard"] = search({"query_string": {"query": guard}})
         if aws:

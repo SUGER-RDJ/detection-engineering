@@ -1,0 +1,31 @@
+FROM logs-aws.cloudtrail-*
+| WHERE TO_LOWER(event.provider) == "kms.amazonaws.com"
+    AND TO_LOWER(event.action) == "schedulekeydeletion"
+| EVAL resp_state = TO_LOWER(FIELD_EXTRACT(aws.cloudtrail.flattened.response_elements, "keyState")),
+       resp_date = FIELD_EXTRACT(aws.cloudtrail.flattened.response_elements, "deletionDate"),
+       resp_key = FIELD_EXTRACT(aws.cloudtrail.flattened.response_elements, "keyId"),
+       req_key = FIELD_EXTRACT(aws.cloudtrail.flattened.request_parameters, "keyId"),
+       code = TO_LOWER(COALESCE(aws.cloudtrail.error_code, ""))
+| WHERE COALESCE(aws.cloudtrail.error_message, "") == ""
+    AND COALESCE(FIELD_EXTRACT(aws.cloudtrail.flattened.response_elements, "errorCode"), "") == ""
+    AND COALESCE(FIELD_EXTRACT(aws.cloudtrail.flattened.response_elements, "errorMessage"), "") == ""
+| EVAL pending = resp_state IN ("pendingdeletion", "pendingreplicadeletion"),
+       same_key = req_key != "" AND STARTS_WITH(resp_key, "arn:") AND
+           (req_key == resp_key OR req_key == MV_LAST(SPLIT(resp_key, "/")))
+| EVAL arn = SPLIT(resp_key, ":")
+| EVAL region_conflict = STARTS_WITH(MV_LAST(arn), "key/mrk-") AND cloud.region IS NOT NULL
+           AND MV_SLICE(arn, 3, 3) != cloud.region,
+       account_conflict = aws.cloudtrail.recipient_account_id IS NOT NULL
+           AND MV_SLICE(arn, 4, 4) != aws.cloudtrail.recipient_account_id
+| EVAL decision = CASE(
+    pending AND STARTS_WITH(resp_key, "arn:") AND
+        (MV_COUNT(arn) != 6 OR MV_SLICE(arn, 2, 2) != "kms" OR NOT STARTS_WITH(MV_LAST(arn), "key/")
+         OR region_conflict OR account_conflict), "review",
+    pending AND code == "" AND req_key IS NOT NULL AND resp_key IS NOT NULL AND NOT same_key, "review",
+    pending AND code == "", "alert",
+    pending AND code IN ("success", "null", "-"), "review",
+    resp_state IS NULL AND code == "" AND same_key
+        AND TO_LOWER(TRIM(resp_date)) NOT IN ("", "-", "null", "none"), "review",
+    resp_state IS NULL AND code == "", "gap",
+    "skip")
+| WHERE decision != "skip"

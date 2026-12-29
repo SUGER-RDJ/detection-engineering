@@ -6,6 +6,10 @@
 
 **学习目标**：判断密钥删除计划是否生效。先读 [TC01](positive/single_region.json) 和 [TC02](positive/multi_region.json)，比较返回状态及删除日期。再读 [TC04](negative/cancel_key_deletion.json) 和 [TC05](negative/delete_key.json)，区分提交计划、取消与最终删除。每份日志独立解读，不要把示例拼成一次事故。
 
+## Public evidence replay
+
+[第三轮报告与复现](evidence/README.md) · [原始字段逐例结果](evidence/results.csv) · [Elastic 前后对照](evidence/elastic.csv) · [ES|QL](evidence/elastic-triage.esql)
+
 ## Elastic and Splunk
 
 [兼容性报告与复现步骤 / Backend study](compatibility/README.md) · [Elastic results](compatibility/elastic.csv) · [Splunk results](compatibility/splunk.csv) · [Replay](compatibility.py)
